@@ -26,6 +26,24 @@ const IN_APK = (() => {
   }
 })();
 
+/* Visit counter: GoatCounter (no cookies; the numbers are in its private dashboard).
+   It counts each page view, and each tap on "Download APK" as an event. The code is
+   the one chosen at goatcounter.com (CODE.goatcounter.com); empty means no counting.
+   Its script is fetched from the internet, so nothing is counted offline. */
+const GOATCOUNTER_CODE = "calendario-astral";
+if (GOATCOUNTER_CODE) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.append(s);
+}
+function countEvent(name) {
+  try {
+    window.goatcounter?.count?.({ path: name, title: name, event: true });
+  } catch {}
+}
+
 const SIGNS = [
   { g: "♈", es: "Aries", en: "Aries" },
   { g: "♉", es: "Tauro", en: "Taurus" },
@@ -1241,6 +1259,7 @@ $("colorBtn").addEventListener("click", () => {
 
 if (CAFECITO_URL) $("donateBtn").href = CAFECITO_URL;
 $("apkBtn").href = APK_URL;
+$("apkBtn").addEventListener("click", () => countEvent("download-apk"));
 $("apkBlock").hidden = !IS_ANDROID || IN_APK;
 $("apkElsewhere").hidden = IS_ANDROID;
 $("supportBtn").addEventListener("click", () => {

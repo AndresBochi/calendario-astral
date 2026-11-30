@@ -243,6 +243,17 @@ git commit -m "Describe the change"
 git push
 ```
 
+### Visit and download counts
+
+- **Visits**: the page reports each view to [GoatCounter](https://www.goatcounter.com/) (no
+  cookies). Its dashboard shows page views (every load) and visitors (unique). Create a free
+  account, pick a site code, and put it in `GOATCOUNTER_CODE` at the top of `app.js`; while that is
+  empty nothing is counted. Views from `localhost` are ignored, and nothing is counted offline.
+- **Download taps**: each tap on *Descargar APK* shows up in the same dashboard as the
+  `download-apk` event.
+- **Completed downloads**: GitHub counts them per release (total, not unique):
+  `gh api repos/AndresBochi/calendario-astral/releases --jq ".[] | .tag_name, .assets[].download_count"`
+
 ### Installable app
 
 `manifest.webmanifest` and `sw.js` make it an installable web app (PWA). The service worker
